@@ -1,7 +1,7 @@
-const cacheName='taipei-101-2027-v3'
+const cacheName='taipei-101-2027-v4'
 const page=new URL('index.html',self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.add(page)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('taipei-101-2027-v2')])))
+self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('taipei-101-2027-v3')])))
 self.addEventListener('fetch',e=>{
  if(e.request.mode!=='navigate'||![self.registration.scope,page].includes(e.request.url.split('?')[0]))return
  e.respondWith((async()=>{
